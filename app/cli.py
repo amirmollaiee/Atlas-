@@ -2,7 +2,7 @@ import os
 import platform
 from .service  import add_tool,get_tools
 from models.tools import Tool, Status ,Category
-import readline
+from .completer import completer_setup
 def clear_page():
     if platform.system() == "Windows":
         os.system("cls")
@@ -26,6 +26,7 @@ def add_tools_cli():
     add_tool(tool=instance)
 
 def cli_stream():
+    completer_setup()
     print("welcome to Atlas")
     while True:
 
