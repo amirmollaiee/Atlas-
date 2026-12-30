@@ -1,7 +1,12 @@
 import sqlite3
+DB_NAME="atlas.db"
+
+def get_connection():
+    connection=sqlite3.connect(DB_NAME)
+    return connection
 
 def init_db():
-    connection=sqlite3.connect("atlas.db")
+    connection=get_connection()
     connection.execute(
         """
 CREATE TABLE IF NOT EXISTS tools(
