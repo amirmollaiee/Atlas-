@@ -11,4 +11,14 @@ def insert_tool(tool:Tool):
     )
     connection.commit()
     connection.close()
-    
+
+
+def select_tool():
+    connection=get_connection()
+    cursor=connection.execute(
+        """SELECT id,name,brand_model,quantity,status,category,description FROM tools
+"""
+    )
+    data=cursor.fetchall()
+    connection.close()
+    return data

@@ -54,10 +54,8 @@ def cli_stream():
             add_tools_cli()
 
         elif result == "show_list":
-            data=get_tools()
-            for i in data:
+            for i in get_tools():
                 print(i)
-            
         elif result == "search_tool":
             print("SearchTool")
 
